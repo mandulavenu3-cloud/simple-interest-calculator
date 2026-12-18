@@ -1,11 +1,11 @@
 #!/bin/bash
 
-echo "Simple Interest Calculator"
+echo "Enter principal amount:" read principal
 
-read -p "Enter Principal Amount: " p
-read -p "Enter Rate of Interest: " r
-read -p "Enter Time Period: " t
+echo "Enter rate of interest:" read rate
 
-si=$(awk -v p="$p" -v r="$r" -v t="$t" 'BEGIN {printf "%.2f", (p*r*t)/100}')
+echo "Enter time period in years:" read time
 
-echo "Simple Interest = $si"
+interest=$(echo "scale=2; $principal * $rate * $time / 100" | bc)
+
+echo "Simple Interest = $interest"
